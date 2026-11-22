@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint."
+title: "Strict jamming and number fluctuations in three-dimensional sphere crystals"
+authors:
+  - family-names: Lin
+    given-names: Dehao
+    affiliation: "School of Physics, Sun Yat-sen University"
+    email: lindh9@mail2.sysu.edu.cn
+version: "1.0.0"
+date-released: "2026-11-22"
+license: CC-BY-4.0
+repository-code: "https://github.com/LeoLam233/strict-jamming-and-number-fluctuations"
+url: "https://zenodo.org/records/24435324"
+preferred-citation:
+  type: generic
+  title: "Strict jamming and number fluctuations in three-dimensional sphere crystals"
+  authors:
+    - family-names: Lin
+      given-names: Dehao
+  publisher:
+    name: Zenodo
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.24435324"
+  url: "https://zenodo.org/records/24435324"
+  notes: "Preprint"
