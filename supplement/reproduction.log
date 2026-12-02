@@ -1,0 +1,15 @@
+PASS native: 55 sites, 295 weights, all force and moment equations exact; min w > 0.0047
+PASS mixed m=3: 51 sites, 238 weights, 238 unit-length checks, exact force and moment; min y > 0.248
+PASS mixed m=4: 65 sites, 304 weights, 304 unit-length checks, exact force and moment; min y > 0.248
+PASS equality of all 18 corresponding thin-interface weights
+All direct stress certificates verified.
+radical floor t 897161; central-root triples
+word 0 clouds 51 unique 32715 fast 31713 graph 1002 nodes 28215256
+word 1 clouds 51 unique 32715 fast 31713 graph 1002 nodes 28215256
+word 2 clouds 88 unique 36174 fast 35048 graph 1126 nodes 31034575
+word 3 clouds 88 unique 36174 fast 35048 graph 1126 nodes 31034575
+word 4 clouds 88 unique 36174 fast 35048 graph 1126 nodes 31034575
+word 5 clouds 88 unique 36174 fast 35048 graph 1126 nodes 31034575
+word 6 clouds 88 unique 36174 fast 35048 graph 1126 nodes 31034575
+word 7 clouds 88 unique 36174 fast 35048 graph 1126 nodes 31034575
+PASS connected triples: unique 36174 generated 81416 fast 35048 graph 1126 nodes 31034575

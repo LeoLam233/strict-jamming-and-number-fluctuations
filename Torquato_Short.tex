@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype,booktabs,array}
+
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{geomN}{HTML}{176582}
+\definecolor{geomW}{HTML}{9C4718}
+\definecolor{geomB}{HTML}{475569}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Strict jamming and structural completeness}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HU}{\mathrm{HU}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cN}{\mathsf N}
+\newcommand{\cW}{\mathsf W}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\title{\bfseries Strict jamming and structural completeness\\do not imply hyperuniformity}
+\author{Dehao Lin\\[.25em]\normalsize School of Physics, Sun Yat-sen University}
+\date{}
+\hypersetup{pdftitle={Strict jamming and structural completeness do not imply hyperuniformity},pdfauthor={Dehao Lin}}
+\makeatletter
+\renewcommand{\@maketitle}{\newpage\null\vskip .6em
+\begin{center}{\LARGE\@title\par}%
+\ifx\@author\@empty\else\vskip .8em{\large\@author\par}\fi
+\end{center}\vskip .8em}
+\makeatother
+\setlength{\abovecaptionskip}{5pt}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace{-.6em}
+\begin{abstract}
+We construct strictly jammed three-dimensional crystals of unit-diameter spheres from fully occupied planes. Two interfaces allow a plane to occupy either of two positions while preserving the population and volume of the surrounding block. The crystals have positive hydrostatic contact stress, no rattlers, a uniform insertion margin and a complete compatible indexing by hexagonal close packing. Deleting any finite subset of a plane cannot yield a net gain, even if the new centers may lie anywhere. A base-five limit-periodic order gives spherical number variance $\Theta(R^{2+2\log_5 3})$. For each prescribed finite observation radius, a periodic hyperuniform crystal has exactly the same translated patch law. These examples approach hexagonal close packing in density and coordination. Strict jamming, two-saturation and structural completeness can therefore coexist with super-volume number fluctuations.
+\end{abstract}
+\noindent\textit{Keywords:} hard spheres; strict jamming; hyperuniformity; crystalline order; local structure.
+
+\section{The conjecture and the main result}
+Torquato and Stillinger \cite{TS03} proposed that every strictly jammed saturated infinite packing of identical spheres is hyperuniform. Torquato's refinement \cite[Sec.~V]{T21} reads, ``Any strictly jammed infinite packing of identical spheres that is defect-free is hyperuniform.'' Torquato cites dislocations as defects that saturation permits and relates hyperuniformity to the free-volume pressure law on an ergodic approach to jamming. Here two contact geometries allow a fully occupied plane to change position at fixed population. This construction tests structural conditions that can be specified independently of density fluctuations.
+
+For a stationary law of intensity $\rho$, define
+\begin{equation}\label{eq:hu}
+ N_R=\#(X\cap B_R),\qquad V(R)=\Var N_R,\qquad
+ \text{hyperuniformity}\ \Longleftrightarrow\ V(R)=o(R^3),
+\end{equation}
+where $B_R$ is the radius-$R$ ball and the patch law on $B_L$ is the law of $X\cap B_L$. All spheres have diameter one. The jamming and indexing conventions are given below.
+
+\begin{theorem}[Complete-layer counterexamples]\label{thm:layer}
+For every integer $n\geq7$ there exist a stationary ergodic three-dimensional sphere crystal $X_n$ and, for every $L<\infty$, a stationary periodic crystal $Y_{n,L}$ such that:
+\begin{enumerate}
+\item Both packings are strictly jammed in the boundary tests defined below, have no rattlers, and are two-saturated with covering radius at most $\sqrt{29/32}$. After deletion of any finite subset of one plane, unrestricted insertions cannot increase the original population. All planes are fully occupied and there is a complete compatible indexing by HCP.
+\item The packing fraction and the fraction of centers not having the HCP contact shell are, for both crystals,
+\begin{equation}\label{eq:nearhcp}
+ \phi_n=\frac{\pi}{\sqrt{18}}\frac{n+1}{n+2\sqrt{5/8}},\qquad
+ \delta_n=\frac4{n+1}.
+\end{equation}
+\item The translated patch laws on $B_L$ of $X_n$ and $Y_{n,L}$ are identical, but
+\begin{equation}\label{eq:fivepower}
+ V_{X_n}(R)=\Theta(R^{2+2\log_5 3}),\qquad V_{Y_{n,L}}(R)=O_{n,L}(R^2).
+\end{equation}
+The constants in the first bound are positive for each fixed $n$ and the bound holds for all sufficiently large $R$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Conventions.} Distinct centers in a packing $X\subset\R^3$ have separation at least one. Saturation excludes an additional center with the existing centers fixed. Two-saturation also excludes replacing one center by two \cite{FTKK}. A \emph{complete compatible indexing} is a bi-Lipschitz homeomorphism of space carrying a specified reference packing bijectively to $X$. Every indexed site is occupied and every material plane continues across the packing. For periodic packings we use the variable-cell test \cite{DTSC04,CSS14} on every finite-index period sublattice. For both periodic and aperiodic packings we use the following affine-boundary test. An arbitrary finite set of centers may move freely while all exterior centers follow one affine deformation. In each test strict jamming means local isolation among nonoverlapping configurations modulo Euclidean motions, with the deformation determinant at most one. The identity exterior gives the fixed-exterior test on every finite set. A rattler is a center that is not locally jammed.
+
+A decision rule based on the patch law at radius $L$ therefore gives the same answer for $Y_{n,L}$ and $X_n$. In particular, if it accepts the periodic member as defect-free, it also accepts the nonhyperuniform member. Barlow packings use close-packed triangular layers and are stealthy hyperuniform for every stacking sequence \cite{MST19}. Our wide interfaces join prismatic planes. The sequence specifying their positions is related to the substitution orders studied in \cite{OSST19}.
+
+\section{Exact contact geometry and mechanical rigidity}\label{sec:geometry}
+
+The construction uses two kinds of interfaces between copies of one plane. We first determine their contacts, then use a positive stress to turn the unilateral nonoverlap inequalities into bar equalities. Rigidity propagates through the native slabs and across every wide gap.
+\subsection{Prismatic planes and interfaces}
+Put
+\begin{equation}\label{eq:constants}
+ \ell=\sqrt3,\qquad h=\sqrt{2/3},\qquad g=\sqrt{5/8},\qquad \Delta=g-\tfrac12.
+\end{equation}
+Let $a=(\ell,0,0)$, $b'=(0,0,2h)$, $b=(\ell/3,0,h)$, and define the two-site plane at $y=0$ by
+\begin{equation}
+ P=\Z a+\Z b'+\{0,b\}.
+\end{equation}
+We call the two sites in its primitive cell types A and B, respectively. There are two possible steps to the next complete plane:
+\begin{equation}\label{eq:steps}
+ t_{\cN}=(\ell/2,1/2,0),\qquad t_{\cW}=(0,g,3h/4).
+\end{equation}
+For a bi-infinite word $s_i\in\{\cN,\cW\}$ define $O_{i+1}=O_i+t_{s_i}$ and take $X=\bigcup_{i\in\Z}(O_i+P)$. A \emph{legal} word is a concatenation of blocks $\cN^n\cW$ with $n\geq6$. The all-$\cN$ packing is HCP viewed along a prismatic direction: its original triangular layers are the planes $z=kh$ with planar basis $(\ell/2,1/2)$, $(\ell/2,-1/2)$ and alternating offset $(\ell/3,0)$. Figure~\ref{fig:words} illustrates the geometry of the interfaces and the two equal-displacement words used later.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.33cm,y=0.85cm,>=Latex,font=\small]
+\pgfmathsetmacro{\g}{sqrt(5/8)}
+\foreach \row/\yy in {0/1.4,1/.25}{
+ \node[anchor=east] at (-.14,\yy) {$W_{\row}$};
+ \draw[gray!55] (0,\yy)--({4+\g},\yy);
+ \foreach \j in {0,...,7}{\fill[gray!80] ({.5*\j},\yy) circle (2.3pt);}
+ \fill[gray!80] ({4+\g},\yy) circle (2.3pt);
+}
+\draw[blue!60!black,very thick] (3.5,1.4)--(4,1.4);
+\draw[orange!75!black,very thick] (4,1.4)--({4+\g},1.4);
+\draw[orange!75!black,very thick] (3.5,.25)--({3.5+\g},.25);
+\draw[blue!60!black,very thick] ({3.5+\g},.25)--({4+\g},.25);
+\fill[blue!60!black] (4,1.4) circle (3.3pt);
+\fill[orange!75!black] ({3.5+\g},.25) circle (3.3pt);
+\draw[dashed,gray!75] (0,.0)--(0,1.65) ({4+\g},.0)--({4+\g},1.65);
+\draw[<->] (0,-.30)--node[below] {$D=4+g$}({4+\g},-.30);
+\node[blue!60!black,anchor=west] at (5.03,1.40) {$\cN$: $1/2$};
+\node[orange!75!black,anchor=west] at (5.03,.25) {$\cW$: $g$};
+\end{tikzpicture}
+\caption{Normal-coordinate projection of the two words for $n=8$: $W_0=\cN^8\cW$ and $W_1=\cN^7\cW\cN$. Each dot represents a full plane; in-plane shifts are given in \eqref{eq:steps}. Both words have the same endpoints. Only the final included plane is moved, by normal distance $\Delta$.}\label{fig:words}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\input{figures/native_contacts.tex}
+\caption{Selected contacts at native and wide interfaces, projected from the three-dimensional coordinates. Open symbols are type A and filled symbols type B. The black segment is the two-step native contact. The blue or orange segments in each panel are unit contacts between the origin and other planes.}\label{fig:native-contacts}
+\end{figure}
+
+Figure~\ref{fig:native-contacts} shows the contacts incident to a selected site. The full list, including contacts from the other site type, is given in \cref{tab:contacts}.
+
+\begin{lemma}[Contacts and strict saturation]\label[lemma]{lem:contacts}
+Every legal native stack is a packing of covering radius at most $\sqrt{29/32}<1$. Its contacts are precisely the types in \cref{tab:contacts}.
+\end{lemma}
+\begin{proof}
+For each pair of site types, minimize squared distance independently over the rectangular periods $\ell$ and $2h$. Within a plane, the only contacts join an A site to the two B sites at $(\ell/3,0,\pm h)$. Adjacent planes have the listed contacts, all of squared length one, with every other image at distance greater than one. Planes two steps apart have normal separation at least one, with equality precisely for $\cN\cN$; then their planar coordinates coincide and give the normal contact. Planes three or more steps apart have normal separation at least $3/2$. This proves nonoverlap and exhausts the contact types.
+
+In scaled planar coordinates $(x',z')=(x/\ell,z/h)$ write $|q|_*^2=3q_1^2+2q_2^2/3$. The cell of the type A site at the origin is the quadrilateral
+\begin{equation}\label{eq:diamond}
+ Q=[u_1,u_2,u_3,u_4],\qquad
+ (u_1,u_2,u_3,u_4)=((-1/2,0),(-1/6,-1),(1/2,0),(-1/6,1)).
+\end{equation}
+Indeed it is cut out by the bisectors to $(-2/3,\pm1),(1/3,\pm1)$. At each vertex of $Q$, the squared distance to the origin is $3/4$, and minimization over the integer translates of the two site types gives no smaller squared distance. Differences of squared distances are affine, so these vertex tests prove the assertion on all of $Q$. The isometry $(x',z')\mapsto(1/3-x',z'+1)$ preserves the plane and takes an A cell to a B cell. Thus the planar covering radius is $\ell/2$. Every point of the stack is at normal distance at most $g/2$ from a complete plane, giving the squared covering bound $3/4+g^2/4=29/32$.
+\end{proof}
+\begin{table}[htbp]
+\centering\small
+\caption{All contact vectors for a legal native stack. Interplane vectors are oriented from the lower to the upper plane. Within-plane vectors are oriented A to B.}\label{tab:contacts}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Location & Site types & Contact vectors $(x,y,z)$\\
+\midrule
+Within plane & A to B & $(\ell/3,0,\pm h)$\\
+$\cN$ & same & $(\pm\ell/2,1/2,0)$\\
+$\cN$ & A to B & $(-\ell/6,1/2,\pm h)$\\
+$\cN$ & B to A & $(\ell/6,1/2,\pm h)$\\
+$\cW$ & same & $(0,g,3h/4)$\\
+$\cW$ & A to B & $(\ell/3,g,-h/4)$\\
+$\cW$ & B to A & $(-\ell/3,g,-h/4)$\\
+$\cN\cN$ & same & $(0,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An explicit positive hydrostatic stress}\label{sec:stress}
+Assign a positive scalar $w_e$ to each contact $e$ with unit vector $r_e$, so that force balance at a vertex is $\sum_{e\ni x}w_e r_{e,x}=0$, using vectors outward from that vertex. A periodic stress is hydrostatic if $\sum_e w_e r_e r_e^T=\lambda I_3$, $\lambda>0$, where each edge is counted once per cell.
+
+First balance the normal load across each gap. The two-step contacts also carry load across the cut, so their contribution enters the choice of the nearest-plane weights.
+
+For gap $i$ of type $\cN$, let $a_i,c_i$ be the weights of its same-type and opposite-type contacts. For gap $i$ of type $\cW$, set the corresponding weights to
+\begin{equation}
+ w=\frac{1}{4g},\qquad v=3w.
+\end{equation}
+Let $d_i$ be the weight of the normal two-step contact spanning gaps $i,i+1$ when both are native, and zero otherwise. Set $P_i=1-d_{i-1}-d_i$ and $a_i=P_i-c_i$ on native gaps. The net transmitted force across any cut is then one per site, including the two-step contacts.
+
+Within a run of $n\geq6$ native gaps use the following fixed weights. Since $w=2g/5$ and $v=6g/5$, put
+\begin{equation}\label{eq:CD}
+ c_{\rm end}=\frac{1+v}{2},\qquad c_*=\frac18-\frac g{10},\qquad d_{\rm end}=\frac{1-v}{4}.
+\end{equation}
+Set the two end $c_i$ equal to $c_{\rm end}$, the first two and last two interior $c_i$ equal to $c_*$, and all others to $1/4$. Of the $n-1$ two-step weights $d_i$ within the run, set the two end weights to $d_{\rm end}$, any three of the interior weights to $1/3$, and the rest to $1/4$. All these choices exist for $n\geq6$. Because $0<g<5/6$, all are strictly positive. At a run end $a_i=d_{\rm end}>0$, and in the interior $a_i\geq1-2/3-1/4=1/12$. The sums in each run are
+\begin{equation}\label{eq:CDsums}
+ C_n:=\sum c_i=\frac n4+\frac{4g}{5},\qquad D_n:=\sum d_i=\frac n4-\frac{3g}{5}.
+\end{equation}
+For the in-plane contacts in plane $i$, assign weight
+\begin{equation}
+ l_i=\frac{e_{i-1}+e_i}{2},\qquad e_i=\begin{cases}c_i,&s_i=\cN,\\-v,&s_i=\cW.\end{cases}
+\end{equation}
+At a wide gap $c_{\rm end}>v$, giving $l_i=d_{\rm end}>0$; between two native gaps both terms are positive.
+
+Force balance along $y$ follows from $P_i-P_{i-1}+d_i-d_{i-2}=0$, with $P_i=1$ for a wide gap. Along $z$ the native and in-plane contributions cancel in pairs, and the wide contributions cancel because $v=3w$. Along $x$ an A site receives $-c_i/\ell$ from either adjacent native gap, $+v/\ell$ from a wide gap, and $2l_i/\ell$ from its in-plane neighbors; a B site has the reversed signs. Thus all vertices balance.
+
+The off-diagonal terms in the stress tensor cancel by the symmetries of the vectors in \cref{tab:contacts} and the equality $v=3w$. Per surface primitive cell, the diagonal contributions are
+\begin{equation}\label{eq:stressparts}
+\begin{array}{c|ccc}
+ &T_{xx}&T_{yy}&T_{zz}\\ \hline
+\cN &3a_i+c_i/3&a_i+c_i&8c_i/3\\
+\cW &2v/3&2g&w\\
+\cN\cN &0&2d_i&0\\
+\text{plane }i&2l_i/3&0&4l_i/3
+\end{array}
+\end{equation}
+Split the stress of each plane between the two incident gaps according to the two terms defining $l_i$. Over one block of $n$ native gaps and one wide gap the diagonal sums are
+\begin{equation}
+ (3n-6D_n-2C_n,\ n+2g,\ 4C_n-3w)=(n+2g)(1,1,1).
+\end{equation}
+Since the block height is $n/2+g$ and the surface area is $A_0=2\ell h=2\sqrt2$, the stress per volume is $(2/A_0)I_3$ for every periodic legal word. All contact weights are bounded above and bounded away from zero independently of the legal word. For any fixed $n$ in the two-motif family, this tensor is also the spatial mean for every bilateral motif sequence. Indeed the runs of native gaps have lengths between $n-1$ and $n+1$. Partition space into transverse primitive cells extended through complete runs and their following wide gaps, using translated representatives in each slab. Each such cell has bounded diameter, carries the moment $(2/A_0)$ times its volume times $I_3$ under the preceding edge assignment, and contains uniformly bounded total absolute weight. Assigning contacts by their midpoints changes a window sum only within a boundary layer of fixed width. For balls of radius $R$ this layer contributes $O_n(R^2)$, and the same limit holds for windows in which every fixed-width boundary layer has volume $o(|W|)$.
+
+\subsection{Rigidity of close-packed slabs}\label{sec:slab}
+For a bar motion $u(x)$ the contact derivative is zero:
+\begin{equation}\label{eq:bar}
+ (y-x)\cdot(u(y)-u(x))=0\qquad(\norm{y-x}=1).
+\end{equation}
+\begin{lemma}[Native slab rigidity]\label[lemma]{lem:slab}
+A slab of HCP consisting of at least six consecutive native planes is infinitesimally bar-rigid, even with free slab faces and without tangential periodicity of the motion. Every solution of \eqref{eq:bar} on its contacts is $u(x)=t+\Omega x$, with $\Omega$ skew-symmetric.
+\end{lemma}
+\begin{proof}
+Interpolate the four vertex velocities of a tetrahedron by an affine field, and write $S$ for its symmetric gradient. The three edges from one vertex form a basis $(v_1,v_2,v_3)$. Their equations give $v_i^TSv_i=0$. The other three edges give $(v_i-v_j)^TS(v_i-v_j)=0$, hence $v_i^TSv_j=0$ by polarization. Thus $S=0$. A regular octahedron is rigid as well. At scaled vertices $\pm e_i$ write the velocities as $m_i\pm d_i$. The four edge equations between the $i$th and $j$th opposite pairs give
+\[
+ e_i\cdot(m_i-m_j)=e_j\cdot(m_i-m_j)=0,\quad
+ e_i\cdot d_i+e_j\cdot d_j=0,\quad e_i\cdot d_j+e_j\cdot d_i=0.
+\]
+For $i,j=1,2,3$ these imply a common $m_i$ and a skew matrix with columns $d_i$ (up to the common vertex scale). Rigid subframeworks sharing three noncollinear vertices have the same infinitesimal rigid motion.
+
+Use the original triangular HCP layers, with planar basis $e_1=(\ell/2,1/2)$, $e_2=(\ell/2,-1/2)$ and offset $b_0=(e_1+e_2)/3$. Between an A layer and an adjacent B layer, at separation $h$, for each planar lattice site $p$ in an interior strip row take the cells
+\begin{equation}\label{eq:tetraocta}
+\begin{array}{c|l|l}
+ &\text{A vertices}&\text{B vertices}\\ \hline
+ T_p &p,p+e_1,p+e_2&p+b_0\\
+ O_p &p+e_1,p+e_2,p+e_1+e_2&p+b_0,p+e_1+b_0,p+e_2+b_0.
+\end{array}
+\end{equation}
+These are a regular tetrahedron and a regular octahedron of edge length one: the planar metric in the basis $(e_1,e_2)$ is $u^2+uv+v^2$, and the cross-layer squared distance adds $h^2=2/3$. The three opposite-pair distances of $O_p$ are $\sqrt2$; its other twelve distances are one. All vertices lie in the strip because $p$ is in an interior row.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/slab_cells.tex}
+\caption{The tetrahedron $T_p$ (left) and octahedron $O_p$ (right) in adjacent triangular HCP layers. Their shaded triangles are the same three sites in both panels. The cells share this face, so their infinitesimal rigid motions agree. Only unit edges are drawn.}\label{fig:slab-cells}
+\end{figure}
+
+Figure~\ref{fig:slab-cells} shows the face common to $T_p$ and $O_p$.
+
+The cell $T_p$ shares triangular faces with $O_p,O_{p-e_1},O_{p-e_2}$ whenever their centers are interior. The graph of interior sites joined by steps $\pm e_1,\pm e_2$ is connected: it has at least two adjacent rows, and the same-row translation $e_1+e_2$ is a two-step path through a neighboring row. Thus all these rigid cells share one motion. They cover every vertex: interior A and B vertices occur in $T_p$, and boundary vertices occur in $O_p$ for $p$ in the adjacent interior row, using $p+e_1$ or $p+e_2$ and its B translate. This proves rigidity of each pair of original HCP layers in the strip. Reflecting in the vertical direction handles the reversed A--B order. Successive layer pairs share an entire triangular strip containing three noncollinear vertices, hence their motions coincide. This proves the lemma (in fact four prismatic planes suffice).
+\end{proof}
+
+\begin{lemma}[Rigidity across wide interfaces]\label[lemma]{lem:wide}
+The infinite bar framework of any legal native stack is infinitesimally rigid.
+\end{lemma}
+\begin{proof}
+By \cref{lem:slab}, every complete native slab has a rigid motion $t_-+\Omega_-x$ or $t_++\Omega_+x$. For a wide-interface bar with lower endpoint $p$ and vector $r$, its equality is
+\begin{equation}
+ r\cdot[t_+-t_-+(\Omega_+-\Omega_-)p]=0.
+\end{equation}
+Each of the three vectors $(0,g,3h/4)$, $(\ell/3,g,-h/4)$ and $(-\ell/3,g,-h/4)$ occurs at every surface-lattice translation of a suitable endpoint. They span $\R^3$. Subtracting equalities for endpoints translated by $a$ and by $b'$ shows that the skew matrix $\Omega_+-\Omega_-$ annihilates both $a,b'$, and therefore is zero. The same spanning vectors then force $t_+=t_-$. Propagation across the interfaces proves the assertion.
+\end{proof}
+
+\begin{proposition}[Strict jamming]\label[proposition]{prop:jam}
+All legal periodic native stacks are consistently strictly jammed. All legal aperiodic native stacks are strictly jammed in the finite-region affine-boundary sense. In particular, no center is a rattler.
+\end{proposition}
+\begin{proof}
+On any period supercell write the infinitesimal displacement as $Ex+u(x)$ with $u$ periodic. Subtract an infinitesimal rotation so that $E$ is symmetric. The necessary first-order conditions of a non-volume-increasing deformation are $\tr E\leq0$ and
+\begin{equation}
+ r_e\cdot(Er_e+u(y)-u(x))\geq0
+\end{equation}
+for each contact from $x$ to $y$. Multiply these inequalities by the positive stress of \cref{sec:stress} and sum. Equilibrium cancels the nonaffine part, and hydrostatic stress gives $0\leq\lambda\tr E\leq0$. Each contact derivative is consequently zero. By \cref{lem:wide}, the motion is rigid. Periodicity of $u$ in three independent period vectors and symmetry of $E$ then give $E=0$ and $u$ constant. The absence of a nontrivial infinitesimal solution implies local isolation: otherwise a sequence of distinct nonoverlapping volume-nonincreasing configurations approaching the given one, after gauge fixing and normalization, would have a nonzero convergent infinitesimal subsequence satisfying the same inequalities. This proves consistent strict jamming.
+
+For a finite perturbed region of any legal stack, periodic or aperiodic, periodize a finite sequence of complete legal blocks containing it and an unaffected collar, and take horizontal periods sufficiently large to separate its copies. Every contact meeting a perturbed copy has its original inequality. Each contact direction in the affine exterior of the supercell also occurs in the original stack arbitrarily far from the free particles by a tangential translation. The common affine field therefore satisfies its inequality, including at the closing interface. This extends the infinitesimal motion to the supercell. It is therefore ruled out by the periodic result. The same finite-dimensional normalization argument gives isolation under finite-region affine-boundary motions.
+\end{proof}
+
+\section{Two-saturation and complete occupation}\label{sec:cages}
+
+Hold the adjoining planes fixed and release a plane between them. In a mixed interval the free region consists of two discrete sets of candidate centers. Each original site has exactly one incompatible alternative, so the insertion problem reduces to counting matched pairs.
+\begin{lemma}[Mixed-gap cages]\label[lemma]{lem:cage}
+Keep $P$ and $P+t_{\cN}+t_{\cW}$ fixed. The set of positions in the intervening closed slab at distance at least one from both planes is exactly
+\begin{equation}\label{eq:cage}
+ (P+t_{\cN})\ \cup\ (P+t_{\cW}).
+\end{equation}
+The pairs at distance less than one between the two sets form a perfect matching, with edge length $\sqrt{1-g}<1/2$.
+\end{lemma}
+\begin{proof}
+Use the scaled planar coordinates and quadrilateral $Q$ of \eqref{eq:diamond}. The upper plane has planar shift $T=(1/2,3/4)$ and normal height $D_0=1/2+g$. It suffices to cover the prism over $Q$: planar periods and the isometry $(x',z')\mapsto(1/3-x',z'+1)$ preserve both projected planes and cover all their cells (the isometry changes $T$ only by a period).
+
+Put $v=(0,3/4)$ and $w=(1/3,-1/4)$, lying on $[u_3,u_4]$ and $[u_2,u_3]$, respectively. Partition $Q$ into the following three convex polygons. For each polygon choose the indicated single upper-plane site $q$:
+\begin{equation}\label{eq:threepolygons}
+\begin{array}{c|c}
+ \text{polygon}&q\\ \hline
+ {[u_1,v,u_4]}&(-1/2,3/4)\\
+ {[w,u_3,v]}&(1/2,3/4)\\
+ {[u_1,u_2,w,v]}&(-1/6,-1/4)
+\end{array}
+\end{equation}
+The segments $[u_1,v]$ and $[w,v]$ give this partition. All three $q$ belong to the translated upper plane. At each $u_i$ in the indicated polygon, the squared planar distances to $0,q$ are $3/4,3/8$, and at $v,w$ they are $3/8,3/4$. These identities follow by substituting the coordinates in $|\cdot|_*^2$. 
+
+The partition is shown in Figure~\ref{fig:overlay}. For each polygon it suffices to use the selected upper site, since every admissible center must avoid both it and the lower site at the origin. The distances to these two sites exchange order across their common bisector.
+
+In each prism, the squared distances to the two chosen spatial centers are $|p|_*^2+y^2$ and $|p-q|_*^2+(D_0-y)^2$. They coincide on the affine graph
+\begin{equation}\label{eq:bisector}
+ y=\frac{D_0^2+|p-q|_*^2-|p|_*^2}{2D_0}.
+\end{equation}
+At the polygon vertices this height is $1/2$ for $u_i$ and $g$ for $v,w$, strictly between the two planes. Thus the graph divides the prism into two convex polytopes. On each polytope the smaller of the two squared distances is a strictly convex quadratic. At the bottom and top vertices it is at most $3/4$; at the graph vertices it is exactly one. Strict convexity excludes equality away from these graph vertices. Consequently every possible inserted center must be one of these graph vertices, up to the planar symmetries. Their projections at height $1/2$ are $(1/2,0),(5/6,1)$ modulo the planar periods, and those at height $g$ are $(0,3/4),(1/3,7/4)$. These are exactly $P+t_{\cN}$ and $P+t_{\cW}$. Conversely their distances from both outer planes are at least one, by the contact geometry in \cref{lem:contacts}. This establishes \eqref{eq:cage}.
+
+Nonoverlap within either alternative plane leaves only cross-plane conflicts to check. The rectangular periods allow the horizontal components of each candidate separation to be minimized independently.
+
+For a type A site in $P+t_{\cN}$, its unique conflicting type B site in $P+t_{\cW}$ has displacement
+\begin{equation}\label{eq:shift}
+ d=(-\ell/6,\Delta,-h/4).
+\end{equation}
+For type B the conflicting type A displacement has the sign of its first component reversed. These vectors have squared length $1-g$. Same-type cross pairs have squared distance at least $2-g>1$. For opposite types the displayed shifts are the unique componentwise minimizers over the rectangular periods; replacing either planar component by any other period image makes the squared distance greater than one. Each alternative plane is itself nonoverlapping by \cref{lem:contacts}. This proves the matching assertion.
+\end{proof}
+
+
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cage.tex}
+\caption{Geometry of the mixed-gap cage in physical tangential coordinates. Left, the lower type-A Voronoi cell is partitioned by $[u_1,v]$ and $[w,v]$. The labeled vertices are where the bisector meets the unit-distance threshold. Right, selected conflicting pairs in projection. Their blue sites lie at normal height $1/2$ and their orange partners at $g$. The dashed segments show the projected conflicts. The full three-dimensional distance in each pair is $\sqrt{1-g}$.}\label{fig:overlay}
+\end{figure}
+
+\begin{corollary}[Two-saturation of native stacks]\label[corollary]{cor:two}
+A legal complete native stack cannot gain particles by replacing any finite subset of a single plane while keeping all other planes fixed. In particular it is two-saturated.
+\end{corollary}
+\begin{proof}
+Outside the interval bounded by the two adjacent intact planes, the covering estimate of \cref{lem:contacts} applies. These two planes are separated by either $\cN\cN$ or a mixed interval; consecutive wide gaps are forbidden. In the first case the two outer planes have identical planar positions and normal separation one. Their only admissible middle centers are the planar Voronoi vertices at height $1/2$, namely $P+t_{\cN}$ up to translation. In a mixed interval, \cref{lem:cage} gives exactly one conflicting pair per native site. A remaining middle site blocks its partner; removal of one middle site opens only its pair, which can accommodate at most one new center. Summing over the removed sites proves the claim.
+\end{proof}
+
+\subsection{Compatible indexing}
+For the all-native reference $O_i^0=i t_{\cN}$, let $(X(y'),Y(y'),Z(y'))$ be the piecewise affine interpolation of the actual origins $O_i$ at $y'=i/2$. Then
+\begin{equation}\label{eq:compat}
+ \Phi(x,y',z)=(x+X(y')-\ell y',\ Y(y'),\ z+Z(y'))
+\end{equation}
+is bi-Lipschitz: $Y$ is strictly increasing with slopes $1,2g$ and the two tangential shifts have bounded slopes. It carries every reference center to exactly one actual center. The displacement is globally single-valued, so the distributional curl of its gradient vanishes; reference lattice planes do not terminate. The map gives the required compatible indexing.
+
+
+\section{Equal-population modulation and its spectrum}\label{sec:modulation}
+Fix $n\geq7$ and form the two words shown in \cref{fig:words},
+\begin{equation}\label{eq:words}
+ W_0=\cN^n\cW,\qquad W_1=\cN^{n-1}\cW\cN.
+\end{equation}
+Both have total step $c=nt_{\cN}+t_{\cW}$ and normal height $D=n/2+g$. Let $A$ have columns $a,b',c$, and $v_c=|\det A|=2\ell hD$. Denote by $M_j$ the $2(n+1)$ points of the word $W_j$ modulo its two in-plane periods, including the starting plane and excluding the terminal plane. These motifs differ only in the last included plane, at height $n/2$ or $n/2+\Delta$. Every binary sequence of motifs has between $n-1$ and $n+1$ native gaps between wide gaps; hence the preceding geometric results hold for every sequence, without any assumption on correlations.
+
+\subsection{An exact ordering rule}
+
+The base-five rule selects a block by reading the least significant digits first. A digit $0$ or $4$ selects the sign immediately, while the middle three digits defer the choice to the next scale. This three-out-of-five recursion controls both the small-frequency Fourier coefficients and the accuracy of the periodic approximants.
+Let $D_0,D_1,\ldots$ be independent uniform digits in $\{0,1,2,3,4\}$ and let $r_j=\sum_{i<j}5^iD_i$. To obtain the sign at index $k\in\Z$, read the digits of $r_j+k\pmod{5^j}$ from the least significant end, consistently as $j$ increases. The first $0$ gives $-1$, the first $4$ gives $+1$, and $1,2,3$ are skipped. Denote the resulting sequence by $S(k)$. It is defined simultaneously at every integer almost surely, since the unresolved probability at depth $j$ is $(3/5)^j$. Addition of any fixed integer preserves all uniform residue laws, hence the digit law. This addition action is ergodic: an invariant event has the same conditional probability at each residue modulo $5^j$; the finite-digit events generate the probability space, so the event has probability zero or one. Sampling an independent uniform shift in a cell of $A\Z^3$ makes the corresponding motif packing stationary and ergodic. Indeed translation reindexes the cells and adds an integer to the normal index; an invariant observable lifted to all physical shifts is independent of the physical shift and invariant under this integer action.
+
+The zero-residue phase gives an explicit bilateral sequence $s(k)$, because ordinary nonnegative integers have eventually zero digits and negative ones eventually four digits. It obeys
+\begin{equation}\label{eq:fiveword}
+ s(5k)=-1,\quad s(5k+4)=1,\quad s(5k+r)=s(k)\quad(r=1,2,3).
+\end{equation}
+Equivalently, the substitution is $-\mapsto----+$, $+\mapsto-++++$. The frequencies of any finite word in this explicit sequence agree with the stationary digit law: the rule truncated at depth $j$ is periodic, and a word of length $m$ meets an unresolved digit string on at most a fraction $m(3/5)^j$ of starting residues. Let $j$ increase. The stationary variance therefore equals the spatial variance of this deterministic limit-periodic ordering.
+
+\paragraph{Finite-period count formula.}
+Define $S_J(r)$ by the same sign rule on $0\leq r<5^J$, taking value zero if no resolving digit occurs. Extend it periodically. At an unresolved cell use the average of the two motif counting measures (half weight on each), and otherwise the chosen motif. These weighted configurations approximate the packing counts in the following coupling. Let $N_R^{(J)}$ be its translated count, with a uniform translation in the period cell $A\operatorname{diag}(1,1,5^J)[0,1)^3$. Equivalently use the independent physical cell shift and the uniform residue $r_J$ to sample the truncated signs. For fixed $R$, only boundedly many cells can contribute, uniformly in the physical shift. Under this coupling their signs agree with the full sign rule except on an event of probability $O_R((3/5)^J)$. The counts are bounded for fixed $R$, hence $N_R^{(J)}\to N_R$ in $L^2$ and their variances converge. Both motifs have the same population, so the means agree exactly.
+
+Use cycles per unit length and put
+\begin{equation}\label{eq:formfive}
+ a_J(\xi)=5^{-J}\sum_{r=0}^{5^J-1}S_J(r)e^{-2\pi i\xi r},\qquad
+ F_5(k)=\sum_{p\in M_1}e^{2\pi i k\cdot p}-\sum_{p\in M_0}e^{2\pi i k\cdot p},
+\end{equation}
+where $\xi\in5^{-J}\Z/\Z$. Write $v_c=|\det A|$ and $g_0=A^{-T}e_3=(0,1/D,0)$. Ordinary Fourier series on the physical period cell give
+\begin{equation}\label{eq:fiveint}
+ \Var N_R^{(J)}=\sum_{k\ne0} I_J(k)|\widehat{\mathbf1}_{B_R}(k)|^2,
+ \qquad I_J(k)=\frac{|a_J(\xi)F_5(k)|^2}{4v_c^2}
+ \quad(A^Tk+\xi e_3\in\Z^3,\ \xi\ne0).
+\end{equation}
+For $\xi=0$, the coefficient uses instead the mean motif amplitude divided by $v_c$. To see the formula, sum the ordinary periodic counting coefficient over the $5^J$ cells: the mean motif contributes only at ordinary reciprocal vectors, while the difference of the motifs is multiplied by the discrete Fourier coefficient of $S_J/2$. The integral of the window over translated cells unfolds to its Fourier transform. The constant coefficient is the mean count, which is omitted by Parseval. Each residue frequency supplies one reciprocal-lattice coset; the total intensity in any unit ball is bounded independently of $J$, since the motifs have fixed size and finite Fourier Parseval gives $\sum_\xi|a_J(\xi)|^2\leq1$. Near zero, only axial vectors $k=-\xi g_0$ occur, with $-1/2<\xi\leq1/2$. Their contrast is
+\begin{equation}\label{eq:contrast}
+ |F_5(k)|^2=16\sin^2(\pi\Delta k_y)\asymp |k|^2.
+\end{equation}
+
+\section{Sharp fluctuations and indistinguishable local statistics}\label{sec:five}
+\subsection{The sharp variance exponent}
+
+Two scale factors enter the estimate. The sign pattern gives the Fourier weight of the ordering, while the contrast of the two motifs supplies another factor of the wave number because moving a plane preserves its population. The lower bound uses one peak on the scale of the reciprocal ball radius. The upper bound estimates the total weight at that scale and sums over shells.
+Reflection of digits $r\mapsto4-r$ gives $a_J(0)=0$. Splitting the finite sum into the five residue classes of the least significant digit gives
+\begin{align}
+ a_J(\xi)&=\frac15\sum_{r=1}^3 e^{-2\pi i r\xi}a_{J-1}(5\xi)\quad(5\xi\ne0\bmod1),\label{eq:rec}\\
+ a_J(1/5)&=(e^{2\pi i/5}-1)/5\qquad(J\geq1).
+\end{align}
+Set $\beta=\log_5(5/3)$. At $\xi_j=5^{-j}$, $J\geq j$, iteration gives $|a_J(\xi_j)|\asymp(3/5)^j=5^{-j\beta}$, with constants independent of $J,j$: after removing the factor $3/5$ the multiplier moduli are $(1+2\cos(2\pi5^{-i}))/3$ for $i\geq2$, whose positive product converges to a nonzero value. For a sufficiently large $R$, choose the least $j$ with $R|\xi_jg_0|\leq1/8$. Then $|\xi_jg_0|\asymp R^{-1}$ and the real part of the Fourier phase on the ball is at least $1/\sqrt2$. The single term in \eqref{eq:fiveint} implies
+\begin{equation}
+ \Var N_R^{(J)}\geq cR^{4-2\beta}\qquad(J\geq j).
+\end{equation}
+At the selected peak, the ball contributes a squared Fourier factor of order $R^6$. The squared motif contrast has order $R^{-2}$ and the squared sign coefficient has order $R^{-2\beta}$. These factors give the displayed lower bound.
+
+For the converse, on $0<|\xi|<(2\cdot5^j)^{-1}$ iterate \eqref{eq:rec} $j$ times. The map $\xi\mapsto5^j\xi\pmod1$ is injective on the arc and each multiplier is bounded by $3/5$. Finite Parseval gives a total squared coefficient at most $(3/5)^{2j}$ there; if $J<j$ the arc is empty. By \eqref{eq:contrast}, for small $r$ the sum of intensities at $0<|k|\leq r$ is at most $Cr^{2+2\beta}$, uniformly in $J$. For $q=2\pi|k|$ the elementary ball transform is
+\begin{equation}
+ \widehat{\mathbf1}_{B_R}(k)=4\pi\frac{\sin(qR)-qR\cos(qR)}{q^3},\qquad
+ |\widehat{\mathbf1}_{B_R}(k)|\leq C R^3(1+R|k|)^{-2}.
+\end{equation}
+Thus the frequencies $|k|\leq R^{-1}$ and successive dyadic shells up to a fixed small radius contribute $O(R^{4-2\beta})$, since $2+2\beta<4$. The other frequencies contribute $O(R^2)$, by the uniform unit-ball intensity bound and the integrability of $|k|^{-4}$ at infinity in dimension three. Let $J\to\infty$ at fixed $R$ in these uniform bounds. This proves $V(R)=\Theta(R^{4-2\beta})$, and $4-2\beta=2+2\log_5 3>3$.
+
+\subsection{Exact matching at any prescribed finite scale}
+Write $W_j^\pm=\sigma^j(\pm)$ for the length-$5^j$ symbolic substitution words. They share the same initial word $W_{j-1}^-$ (both images start with $-$). For any fixed observation radius $L$, a ball intersects at most $m(L)$ consecutive normal motif indices, uniformly in the physical shift, since all motifs have the same height $D$. Choose $j$ such that $5^{j-1}\geq m(L)$. Periodically repeat $W_j^-W_j^+$, with a uniform spatial translation, to obtain $Y_{n,L}$.
+
+The common prefix is what makes exact matching possible at a finite substitution level. Any portion of the observation window that reaches into the next block reads only that prefix. Thus correlations between successive block types beyond this level do not enter the patch law.
+
+For each starting residue modulo $5^j$, a word of length $m(L)$ is determined by the current length-$5^j$ block type and, when it crosses a boundary, by the shared prefix of the next block. Under the stationary digit law, the current block type is equally likely to be either sign, independently of its uniform starting residue: the higher digits resolve to either sign with probability $1/2$. Under uniform translation of the periodic word, the two block types also have equal probabilities at every starting residue. The two laws of finite words therefore agree exactly at this value of $j$. The in-plane shifts and cell geometry are the same for both crystals; integrating the uniform physical offset in one reference cell proves equality of the full translated patch laws on $B_L$.
+
+The periodic comparator has a positive reciprocal-lattice gap. Its count variance is $O_{n,L}(R^2)$ by the ball transform bound and summability of $|k|^{-4}$ over its nonzero reciprocal vectors. Its geometry is a legal word of \eqref{eq:words}, so its strict jamming and saturation are the same as for the nonperiodic crystal.
+
+\subsection{Proximity to ideal HCP}
+Each motif has $n+1$ two-site planes and height $D=n/2+g$. Its intensity is $2(n+1)/(2\ell hD)$; multiplication by the sphere volume $\pi/6$ gives $\phi_n$ in \eqref{eq:nearhcp}. From the contact list, each wide interface affects precisely the two incident planes and their immediate outside neighbors. The incident planes lose native nearest-plane contacts and the outside neighbors lose a native two-step contact. These four planes are disjoint for different wide gaps. All remaining centers have exactly the HCP twelve-neighbor shell, while the affected centers have fewer contacts. This gives $\delta_n=4/(n+1)$ in \eqref{eq:nearhcp}. Both $\phi_n\to\pi/\sqrt{18}$ and $\delta_n\to0$ as $n\to\infty$, while the super-volume variance exponent remains fixed at each finite $n$. The variance bounds are taken at fixed $n$. This completes the proof of \cref{thm:layer}.
+
+\section{Consequences for the defect-free refinement}
+Under the boundary tests above, strict jamming, two-saturation and positive hydrostatic contact stress are compatible with super-volume number fluctuations. A single global material coordinate system labels all particles. At each prescribed radius the full patch law gives the same outcome for the nonhyperuniform crystal and its periodic comparator under every criterion that depends only on that law.
+
+The classification of a defect depends on the reference. Every material plane continues across the crystal in the specified HCP indexing. Relative to the contact shell of ideal HCP, the wide interfaces can be classified as planar defects. Equations \eqref{eq:nearhcp} and \eqref{eq:fivepower} show that for any prescribed positive tolerances on density and contact-shell fraction, a sufficiently large finite $n$ meets both tolerances and still has the sharp super-volume variance law. Torquato's fluctuation--compressibility argument \cite[Sec.~V]{T21} concerns a pre-jamming ensemble on an ergodic thermodynamic branch. Membership of a specified phase and its response law are additional hypotheses on that ensemble.
+\begin{thebibliography}{99}
+\bibitem{TS03} S. Torquato and F. H. Stillinger, Local density fluctuations, hyperuniformity, and order metrics, \emph{Phys. Rev. E} \textbf{68}, 041113 (2003). \doi{10.1103/PhysRevE.68.041113}.
+\bibitem{T21} S. Torquato, Structural characterization of many-particle systems on approach to hyperuniform states, \emph{Phys. Rev. E} \textbf{103}, 052126 (2021). \doi{10.1103/PhysRevE.103.052126}.
+\bibitem{MST19} T. M. Middlemas, F. H. Stillinger, and S. Torquato, Hyperuniformity order metric of Barlow packings, \emph{Phys. Rev. E} \textbf{99}, 022111 (2019). \doi{10.1103/PhysRevE.99.022111}.
+\bibitem{OSST19} E. C. O\u{g}uz, J. E. S. Socolar, P. J. Steinhardt, and S. Torquato, Hyperuniformity and anti-hyperuniformity in one-dimensional substitution tilings, \emph{Acta Crystallogr. A} \textbf{75}, 3--13 (2019). \doi{10.1107/S2053273318015528}.
+\bibitem{DTSC04} A. Donev, S. Torquato, F. H. Stillinger, and R. Connelly, A linear programming algorithm to test for jamming in hard-sphere packings, \emph{J. Comput. Phys.} \textbf{197}, 139--166 (2004). \doi{10.1016/j.jcp.2003.11.022}.
+\bibitem{CSS14} R. Connelly, J. D. Shen, and A. D. Smith, Ball packings with periodic constraints, \emph{Discrete Comput. Geom.} \textbf{52}, 754--779 (2014). \doi{10.1007/s00454-014-9636-z}.
+\bibitem{FTKK} G. Fejes T\'oth, G. Kuperberg, and W. Kuperberg, Highly saturated packings and reduced coverings, \emph{Monatsh. Math.} \textbf{125}, 127--145 (1998). \doi{10.1007/BF01332823}.
+\end{thebibliography}
+\end{document}

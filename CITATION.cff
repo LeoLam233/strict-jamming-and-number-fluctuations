@@ -1,26 +1,28 @@
 cff-version: 1.2.0
-message: "Please cite the archived preprint."
-title: "Strict jamming and number fluctuations in three-dimensional sphere crystals"
+message: "Please cite the main preprint when using these results."
+title: "Strict jamming without hyperuniformity: complete sphere crystals and hard-sphere ensembles"
+type: dataset
 authors:
   - family-names: Lin
     given-names: Dehao
     affiliation: "School of Physics, Sun Yat-sen University"
-    email: lindh9@mail2.sysu.edu.cn
-version: "1.0.0"
-date-released: "2026-11-22"
-license: CC-BY-4.0
+version: 2.0.0
+date-released: 2026-12-02
+doi: "10.5281/zenodo.24739927"
+url: "https://github.com/LeoLam233/strict-jamming-and-number-fluctuations/releases/tag/v2.0.0"
 repository-code: "https://github.com/LeoLam233/strict-jamming-and-number-fluctuations"
-url: "https://zenodo.org/records/24435324"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24435323"
+    description: "Zenodo Concept DOI for all versions"
 preferred-citation:
-  type: generic
-  title: "Strict jamming and number fluctuations in three-dimensional sphere crystals"
+  type: unpublished
+  title: "Strict jamming without hyperuniformity: complete sphere crystals and hard-sphere ensembles"
   authors:
     - family-names: Lin
       given-names: Dehao
-  publisher:
-    name: Zenodo
+      affiliation: "School of Physics, Sun Yat-sen University"
   year: 2026
-  version: "1.0.0"
-  doi: "10.5281/zenodo.24435324"
-  url: "https://zenodo.org/records/24435324"
-  notes: "Preprint"
+  version: 2.0.0
+  doi: "10.5281/zenodo.24739927"
+  url: "https://github.com/LeoLam233/strict-jamming-and-number-fluctuations/releases/tag/v2.0.0"
